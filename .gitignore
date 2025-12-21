@@ -1,0 +1,12 @@
+# Visual Studio temporary files
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.sdf
+*.cache
+*.log
+
+# ASP.NET sensitive files
+appsettings.Development.json
