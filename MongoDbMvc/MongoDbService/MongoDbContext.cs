@@ -1,22 +1,20 @@
 ﻿using MongoDB.Driver;
-using System.Configuration;
 
-namespace MongoDbMvc.MongoDbService
+public class MongoDbContext
 {
-    public class MongoDbContext
+    private readonly IMongoDatabase _database;
+
+    public MongoDbContext(IConfiguration configuration)
     {
-        private readonly IMongoDatabase _database;
+        var connectionString = configuration.GetConnectionString("MongoDb");
+        var databaseName = configuration["MongoDbSettings:DatabaseName"];
 
-        public MongoDbContext(IConfiguration configuration)
-        {
-            var connectionString = configuration.GetConnectionString("MongoDb");
-            var client = new MongoClient(connectionString);
-            _database = client.GetDatabase("StudentDetails"); 
-        }
+        var client = new MongoClient(connectionString);
+        _database = client.GetDatabase(databaseName);
+    }
 
-        public IMongoCollection<T> GetCollection<T>(string collectionName)
-        {
-            return _database.GetCollection<T>(collectionName);
-        }
+    public IMongoCollection<T> GetCollection<T>(string collectionName)
+    {
+        return _database.GetCollection<T>(collectionName);
     }
 }

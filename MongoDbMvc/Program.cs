@@ -7,26 +7,26 @@ using MongoDbMvc.MongoDbService.Service;
 
 var builder = WebApplication.CreateBuilder(args);
 
-//   Bind MongoDbSettings from appsettings.json
-builder.Services.Configure<MongoDbSettings>(
-    builder.Configuration.GetSection("MongoDbSettings"));
+////   Bind MongoDbSettings from appsettings.json
+//builder.Services.Configure<MongoDbSettings>(
+//    builder.Configuration.GetSection("MongoDbSettings"));
 
 //  Register MongoClient using ConnectionString
-builder.Services.AddSingleton<IMongoClient>(sp =>
-{
-    var connectionString = builder.Configuration.GetConnectionString("MongoDb");
-    return new MongoClient(connectionString);
-});
+//builder.Services.AddSingleton<IMongoClient>(sp =>
+//{
+//    var connectionString = builder.Configuration.GetConnectionString("MongoDb");
+//    return new MongoClient(connectionString);
+//});
 
 // 3 Get database instance using DatabaseName from settings
-builder.Services.AddSingleton(sp =>
-{
-    var mongoSettings = sp.GetRequiredService<
-        Microsoft.Extensions.Options.IOptions<MongoDbSettings>>().Value;
+//builder.Services.AddSingleton(sp =>
+//{
+//    var mongoSettings = sp.GetRequiredService<
+//        Microsoft.Extensions.Options.IOptions<MongoDbSettings>>().Value;
 
-    var client = sp.GetRequiredService<IMongoClient>();
-    return client.GetDatabase(mongoSettings.DatabaseName);
-});
+//    var client = sp.GetRequiredService<IMongoClient>();
+//    return client.GetDatabase(mongoSettings.DatabaseName);
+//});
 
 builder.Services.AddSingleton<MongoDbContext>();
  

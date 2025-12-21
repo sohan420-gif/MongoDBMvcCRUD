@@ -1,5 +1,6 @@
 ﻿using MongoDB.Driver;
 using MongoDbMvc.Models;
+using MongoDbMvc.MongoDbService;
 
 namespace MongoDbMvc.MongoDBRepository.Repository
 {
@@ -7,9 +8,9 @@ namespace MongoDbMvc.MongoDBRepository.Repository
     {
         private readonly IMongoCollection<LoginModel> _collection;
 
-        public AccountRepository(IMongoDatabase database)
+        public AccountRepository(MongoDbContext context)
         {
-            _collection = database.GetCollection<LoginModel>("Login");
+            _collection = context.GetCollection<LoginModel>("Accounts");
         }
 
         public async Task<LoginModel> GetByEmailAsync(string email) =>
